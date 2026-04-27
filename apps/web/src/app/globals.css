@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ─── Design Tokens — synced with Figma file z5W79lU6tjOf9kjSbmhw7r ──────── */
+
+:root {
+  /* Surface / Background — dark mode (Figma default) */
+  --color-bg: #0f0e0a;              /* Brown/800 */
+  --color-bg-raised: #12100d;       /* Brown/750 */
+  --color-bg-secondary: #191811;    /* bg/secondary */
+
+  /* Border */
+  --color-border-primary: #1c1a13;  /* border/primary */
+  --color-border-secondary: #3e3d38;/* border/secondary */
+
+  /* Text */
+  --color-text-white: #e8e8e7;      /* text/white */
+  --color-text-primary-2: #979692;  /* text/primary 2 */
+  --color-text-secondary-1: #7c7b77;/* text/secondary 1 */
+  --color-text-secondary-2: #676661;/* text/secondary 2 */
+
+  /* Icon */
+  --color-icon-tertiary: #494842;
+  --color-icon-secondary-1: #7c7b77;
+  --color-icon-secondary-2: #676661;
+
+  /* Home background pattern (hidden in light mode) */
+  --home-pattern: url("/figma/home-pattern.png");
+
+  /* Spacing tokens */
+  --space-lg: 8px;
+  --space-xl4: 48px;
+
+  /* Legacy light-mode tokens (kept for admin + prose) */
+  --color-ink: #1a1a1a;
+  --color-ink-subtle: #3d3d3d;
+  --color-ink-muted: #888078;
+  --color-surface: #faf9f7;
+  --color-surface-raised: #f2f0ec;
+  --color-surface-overlay: #ffffff;
+  --color-accent: #c05830;
+  --color-accent-hover: #a04525;
+  --color-border: #e5e2dc;
+
+  /*
+   * Font stacks:
+   *   --font-display and --font-handwritten are injected by next/font
+   *     (see apps/web/src/app/layout.tsx) — do NOT redeclare here, or the
+   *     generated hashed family name gets clobbered.
+   *   --font-body points at Geist, loaded via <link> in layout.tsx head
+   *     because Next 14.2.3's next/font snapshot doesn't include Geist.
+   */
+  --font-body: "Geist", system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Light mode (toggled via [data-theme="light"] on <html>) ─────────────── */
+
+[data-theme="light"] {
+  --color-bg: #edede9;              /* Brown/70 — base surface */
+  --color-bg-raised: #edede9;       /* Brown/70 */
+  --color-bg-secondary: #dcdbd6;    /* Brown/90 (synth) — subtle raised pill */
+
+  --color-border-primary: #d5d4cf;  /* Brown/95 (synth) — soft outer border */
+  --color-border-secondary: #d5d4cf;/* Brown/95 (synth) — soft pill border */
+
+  --color-text-white: #0f0e0a;      /* Brown/800 — main text */
+  --color-text-primary-2: #3e3d38;  /* Brown/450 */
+  --color-text-secondary-1: #666561;/* Brown/300 */
+  --color-text-secondary-2: #7d7c78;/* Brown/250 */
+
+  --color-icon-tertiary: #7d7c78;   /* Brown/250 — inactive icon */
+  --color-icon-secondary-1: #666561;/* Brown/300 — active icon */
+  --color-icon-secondary-2: #7d7c78;/* Brown/250 */
+
+  --home-pattern: url("/figma/home-pattern-light.png");
+}
+
+/* ─── Base Styles ──────────────────────────────────────────────────────────── */
+
+html {
+  background-color: var(--color-bg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* clip avoids creating a second scroll container the way overflow: hidden does */
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-white);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+/* ─── Custom scrollbar (thin, dark, pill thumb) ─────────────────────────── */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #3d3b38 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3b38;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4e4c48;
+}
+
+/* Hide the scrollbar on opt-in elements (e.g. the article overlay).
+   Scroll still works — wheel / touch / keyboard — the bar just isn't
+   painted, so the design isn't pinched by the OS scrollbar gutter. */
+.scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* ─── Reading Typography ───────────────────────────────────────────────────── */
+
+.prose-articless {
+  --prose-body: var(--color-ink-subtle);
+  --prose-heading: var(--color-ink);
+  --prose-lead: var(--color-ink-muted);
+  --prose-links: var(--color-accent);
+  --prose-bold: var(--color-ink);
+  --prose-counters: var(--color-ink-muted);
+  --prose-bullets: var(--color-border);
+  --prose-hr: var(--color-border);
+  --prose-quotes: var(--color-ink);
+  --prose-quote-borders: var(--color-accent);
+  --prose-captions: var(--color-ink-muted);
+  --prose-code: var(--color-ink);
+  --prose-code-bg: var(--color-surface-raised);
+  --prose-pre-bg: #1a1a1a;
+  --prose-pre-code: #e5e2dc;
+  --prose-th-borders: var(--color-border);
+  --prose-td-borders: var(--color-border);
+}
+
+/* ─── Focus Rings ──────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── Reduced Motion ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
