@@ -135,6 +135,36 @@ html {
   display: none;
 }
 
+/* ─── Desktop-only fallback ────────────────────────────────────────────────
+   The reading layout is desktop-first (fixed sidebars at 102px each, 800px
+   article column, right-side scroll ruler). On screens below 1024px those
+   pieces collide, so we show a polite "use desktop" overlay instead. The
+   real app underneath is hidden via a sibling class so nothing renders on
+   mobile and no scroll/layout shift happens behind the message. */
+.mobile-fallback {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .mobile-fallback {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    background-color: var(--color-bg);
+    color: var(--color-text-white);
+    font-family: var(--font-body);
+  }
+  .mobile-fallback-hide {
+    display: none !important;
+  }
+}
+
 /* ─── Reading Typography ───────────────────────────────────────────────────── */
 
 .prose-articless {
