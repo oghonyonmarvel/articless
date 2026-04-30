@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pocketShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8B770"/>
+      <stop offset="0.35" stop-color="#F2DCAA"/>
+      <stop offset="1" stop-color="#F6E6C4"/>
+    </linearGradient>
+    <linearGradient id="bookFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3F3F3"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="3" width="60" height="58" rx="14" fill="url(#pocketShade)"/>
+  <g transform="rotate(-13 32 28)">
+    <rect x="18" y="4" width="28" height="36" rx="2.5" fill="url(#bookFace)"/>
+    <rect x="18" y="4" width="28" height="3" fill="#EDEDED"/>
+    <rect x="22" y="13" width="20" height="2" rx="1" fill="#EDEDED"/>
+    <rect x="22" y="19" width="20" height="2" rx="1" fill="#EDEDED"/>
+    <rect x="22" y="25" width="20" height="2" rx="1" fill="#EDEDED"/>
+    <rect x="22" y="31" width="14" height="2" rx="1" fill="#EDEDED"/>
+  </g>
+  <path d="M2 32 V47 C2 54.732 8.268 61 16 61 H48 C55.732 61 62 54.732 62 47 V32 C62 34 60 36 56 36 H8 C4 36 2 34 2 32 Z" fill="#F8E6C2"/>
+</svg>
