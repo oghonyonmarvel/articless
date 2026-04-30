@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useScroll,
   type MotionValue,
 } from "framer-motion";
 import { ArticlessLogo } from "@/components/brand/ArticlessLogo";
@@ -139,6 +139,47 @@ function useMotionState(mv: MotionValue<number>) {
   const [value, setValue] = useState(0);
   useMotionValueEvent(mv, "change", (v) => setValue(v));
   return value;
+}
+
+/** Track scroll progress (0…1) of a container ref.
+ *
+ *  Replaces framer-motion's `useScroll({ container })`, which got stuck at 1
+ *  when the article body unmounts/remounts (mode="wait" cross-fade): during
+ *  the brief gap, scrollHeight collapses, the hook clamps progress to 1, and
+ *  doesn't recompute when content remounts.
+ *
+ *  This version listens to scroll + ResizeObserver on the container, so a
+ *  fresh measurement runs whenever the inner layout changes — article switch,
+ *  font load, viewport resize. `triggerKey` forces a re-init when needed
+ *  (e.g. card.id changes). */
+function useContainerProgress(
+  containerRef: React.RefObject<HTMLElement>,
+  triggerKey: string,
+) {
+  const progress = useMotionValue(0);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      const v = max > 0 ? el.scrollTop / max : 0;
+      progress.set(Math.max(0, Math.min(1, v)));
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    // Watch first child too — its size, not the fixed container's, is what
+    // changes when an article swaps in.
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      ro.disconnect();
+    };
+  }, [containerRef, triggerKey, progress]);
+  return progress;
 }
 
 function ScrollGutter({ progress }: { progress: MotionValue<number> }) {
@@ -359,7 +400,13 @@ export function ArticlePage({
   // its own 0.15s CSS transitions on the indicator/trail/glow, so layering
   // a Framer spring on top just adds lag that reads as "out of sync with
   // the text."
-  const { scrollYProgress } = useScroll({ container: scrollContainerRef });
+  //
+  // Custom hook (not framer's useScroll): the inner AnimatePresence
+  // mode="wait" briefly unmounts the article body during cross-fade, which
+  // collapses scrollHeight and made framer's useScroll lock progress at 1.
+  // useContainerProgress re-measures on ResizeObserver, so the value
+  // recovers cleanly when the new article paints.
+  const scrollYProgress = useContainerProgress(scrollContainerRef, card.id);
 
   // Active section — drives the sidebar TOC highlight and re-runs when the
   // article changes (different card → different sections).
